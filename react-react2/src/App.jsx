@@ -1,134 +1,122 @@
-import './App.css';
-import { useState } from 'react';
-import { sculptureList } from "./data";
+import { useState } from "react";
+import Button from "./butt";
+import Input from "./input";
+
 function App() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [count, setCount] = useState(0);
-  const [like, setlike] = useState(0);
-  const [name, setName] = useState("ali")
-  const [chiroq, setChiroq] = useState("💡 OFF")
-  const [login, setLogin] = useState("False")
-  const [emoj, setEmoj] = useState(" 😀 Happy")
-  const [rang, setRang] = useState("true")
-  const [ball, setBall] = useState("65")
-  const [matn, setMatn] = useState(true)
-  const languages = ["JavaScript", "Python", "Java", "C#", "Go"];
-  const [till, setTill] = useState(0);
-
-  const alMatn = () => {
-    setMatn(matn === "Bu matn ko'rinib turibdi." ? " " : "Bu matn ko'rinib turibdi.")
-  }
-
-  const butt = () => {
-    setChiroq(chiroq === "💡 OFF" ? "💡 ON" : "💡 OFF")
-  }
-
-  const alName = () => {
-    setName(name === "ali" ? "vali" : "ali")
-  }
-
-  const handleNext = () => {
-    if (activeIndex === sculptureList.length - 1) {
-      setActiveIndex(0)
-    } else {
-      setActiveIndex(activeIndex + 1)
-    }
-  }
-
-  const handlePrev = () => {
-    if (activeIndex === 0) {
-      setActiveIndex(sculptureList.length - 1)
-    } else {
-      setActiveIndex(activeIndex - 1)
-    }
-  }
+    const [inp, setInp] = useState("");
+    const [son, setSon] = useState("");
+    const [pas, setPas] = useState("");
+    const [texare, setTexare] = useState("");
+    const [ism, setIsm] = useState("");
+    const [email, setEmail] = useState("");
+    const [tel, setTel] = useState("");
+    const [xabar, setXabar] = useState("");
 
 
-  const tillNext = () => {
-    if (till === languages.length - 1) {
-      setTill(0);
-    } else {
-      setTill(till + 1);
-    }
-  };
-
-  const tillPrev = () => {
-    if (till === 0) {
-      setTill(languages.length - 1);
-    } else {
-      setTill(till - 1);
-    }
-  };
   return (
-    <div>
-      <button onClick={handleNext}>Next</button>
-      <button onClick={handlePrev}>prev</button>
-      <div>
-        <img src={sculptureList[activeIndex].url} alt={sculptureList[activeIndex].alt} />
-        <h1>{sculptureList[activeIndex].name}</h1>
-        <h2>{sculptureList[activeIndex].artist}</h2>
-        <p>{sculptureList[activeIndex].description}</p>
-        <hr />
-      </div>
-      <div>
-        <h1>{count}</h1>
-        <div>
-          <button onClick={() => setCount(count - 1)}>- </button>
-          <button onClick={() => setCount(count + 1)}>+ </button>
-          <hr />
-        </div>
-        <div>
-          <h1>{like}</h1>
-          <button onClick={() => setlike(like + 1)}> ❤️ Likes </button>
-          <hr />
-        </div>
-        <div>
-          <h1>{name}</h1>
-          <button onClick={alName}>ism almashsinmi</button>
-          <hr />
-        </div>
-        <div>
-          <h1>{chiroq}</h1>
-          <button onClick={butt}>chiroq</button>
-          <hr />
-        </div>
-        <div>
-          <h2>{login ? "✅ Xush kelibsiz!" : "❌ Login qilinmagan"}</h2>
-          <button onClick={() => setLogin(!login)}>  holat almashtirish </button>
-          <hr />
-        </div>
-        <div>
-          <h2>Current Mood:{emoj}</h2>
-          <button onClick={() => setEmoj('😀 Happy')}>😀 Happy</button>
-          <button onClick={() => setEmoj('😢 Sad')}>😢 Sad</button>
-          <button onClick={() => setEmoj('😎 Cool')}>😎 Cool</button>
-          <hr />
-        </div>
-        <div>
-          <h1 style={{ color: rang ? 'black' : 'yellow' }}>React JS</h1>
-          <button onClick={() => setRang(!rang)}>rangni o'zgartirish</button>
-          <hr />
-        </div>
-        <div>
-          <h2>Ball: {ball}</h2>
-          <h2>{ball >= 70 ? "✅ O'tdi" : "❌Yiqildi"}</h2>
-          <button onClick={() => setBall(ball + 5)}>+5</button>
-          <button onClick={() => setBall(ball - 5)}>-5</button>
-          <hr />
-        </div>
-        <div>
-          <h1>{matn}</h1>
-          <button onClick={alMatn}>matn almashtirish</button>
-          <hr />
-        </div>
-        <div>
-           <h1>{languages[till]}</h1>
-          <button onClick={tillNext}>Next</button>
-          <button onClick={tillPrev}>prev</button> 
-        </div>
-      </div>
+    <div >
+<Button variant="contained" size="small">Save</Button>
+<Button variant="outlined" size="medium">  Edit</Button>
+<Button variant="text" size="large">Cancel</Button> <hr />
+<input type="text" value={inp} placeholder="🔍 Qidiruv: " onChange={(e) => setInp(e.target.value)} />
+   {inp ?(
+    <h2>🔍 Qidiruv:{inp} </h2>):(
+      <h3>Qidiruv boshlash uchun yozishni boshlang...</h3>
+    )} <hr />
+  
+      <input type="text" value={son} placeholder="son " onChange={(e) => setSon(e.target.value)} />
+   <h3 style={{color: son.length > 20 ? "red" :"blue"}}> Belgilar soni: {son.length}</h3>
+    <hr />
+
+    <input type="text" value={pas} placeholder="🔍 Qidiruv: " onChange={(e) => setPas(e.target.value)} />
+     {pas.length === 0?(
+      <h3>Parol kiriting</h3>): pas.length < 5 ?(<h3>🔴 Weak</h3>):pas.length < 10?(<h3>🟡 Medium</h3>):pas.length  === 11(<h3>
+🟢 Strong
+</h3>)} 
+<hr />
+<textarea onChange={(e) => setTexare(e.target.value)}>
+</textarea>
+<h3>Belgilar:{texare.length}</h3>
+{texare.length > 100 &&(<h3 style={{color:"red"}}>⚠️ Juda uzun matn</h3>)}
+    <hr />
+      <Input
+        label="Ism"
+        placeholder="Ismingizni kiriting"
+        type="text"
+      />
+
+      <Input
+        label="Email"
+        placeholder="Email kiriting"
+        type="email"
+      />
+
+      <Input
+        label="Parol"
+        placeholder="Parol kiriting"
+        type="password"
+      />
+      <hr />
+
+
+      
+        <input
+        type="text"
+        placeholder="Ism"
+        value={ism}
+        onChange={(e) => setIsm(e.target.value)}
+      />
+      <br /><br />
+
+      <input
+        type="email"
+        placeholder="Email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <br /><br />
+
+      <input
+        type="tel"
+        placeholder="Telefon raqam"
+        value={tel}
+        onChange={(e) => setTel(e.target.value)}
+      />
+      <br /><br />
+
+      <textarea
+        placeholder="tex"
+        value={xabar}
+        onChange={(e) => setXabar(e.target.value)}
+      ></textarea>
+      
+      <h3>ismi:{ism}</h3>
+      <h3>email:{email}</h3>
+      <h3>tel:{tel}</h3>
+        <h3>xabar:{xabar}</h3>
     </div>
-  )
+    
+  );
 }
 
-export default App
+export default App;
+
+
+/* 
+
+
+  const [inp, setInp] = useState("");
+
+  const rang = inp.length < 5 ? "red" : "green";
+
+    <div >
+      <h1>{inp}</h1>
+      <input type="text"
+        value={inp}
+        onChange={(e) => setInp(e.target.value)}
+        style={{
+          outlineColor: rang,
+          color: rang,}}
+      />
+
+    </div>*/
